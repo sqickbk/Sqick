@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Russia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .logo {
+            margin-top: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+        }
+        
+        .logo h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .logo p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        .main-menu {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .menu-btn {
+            width: 80%;
+            padding: 18px;
+            margin: 12px 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.8s forwards;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .menu-btn:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+        
+        .menu-btn:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+        
+        .menu-btn:hover {
+            background-color: rgba(30, 30, 30, 0.8);
+            transform: scale(1.05);
+            border-color: rgba(255, 215, 0, 0.8);
+        }
+        
+        .submenu {
+            width: 100%;
+            max-width: 400px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .submenu-btn {
+            width: 70%;
+            padding: 15px;
+            margin: 8px 0;
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(200, 200, 200, 0.5);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .submenu-btn:hover {
+            background-color: rgba(40, 40, 40, 0.9);
+            transform: scale(1.03);
+        }
+        
+        .back-btn {
+            margin-top: 15px;
+            background-color: rgba(80, 0, 0, 0.7);
+            border-color: rgba(255, 0, 0, 0.5);
+        }
+        
+        .back-btn:hover {
+            background-color: rgba(100, 0, 0, 0.8);
+            border-color: rgba(255, 0, 0, 0.7);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <h1>BLACK RUSSIA</h1>
+        <p>Мобильная версия</p>
+    </div>
+    
+    <div class="main-menu" id="mainMenu">
+        <button class="menu-btn" onclick="showSubmenu('carDealers')">Автосалоны</button>
+        <button class="menu-btn" onclick="showSubmenu('skins')">Скины</button>
+    </div>
+    
+    <div class="submenu" id="carDealersMenu">
+        <button class="submenu-btn" onclick="selectOption('Низкий автосалон')">Низкий автосалон</button>
+        <button class="submenu-btn" onclick="selectOption('Средний автосалон')">Средний автосалон</button>
+        <button class="submenu-btn" onclick="selectOption('Высокий автосалон')">Высокий автосалон</button>
+        <button class="submenu-btn" onclick="selectOption('Мотосалон')">Мотосалон</button>
+        <button class="submenu-btn back-btn" onclick="hideSubmenu('carDealersMenu')">Назад</button>
+    </div>
+    
+    <div class="submenu" id="skinsMenu">
+        <button class="submenu-btn" onclick="selectOption('Обычные скины')">Обычные скины</button>
+        <button class="submenu-btn" onclick="selectOption('Редкие скины')">Редкие скины</button>
+        <button class="submenu-btn" onclick="selectOption('Эксклюзивные скины')">Эксклюзивные скины</button>
+        <button class="submenu-btn back-btn" onclick="hideSubmenu('skinsMenu')">Назад</button>
+    </div>
+
+    <script>
+        // Функция для показа подменю
+        function showSubmenu(menuId) {
+            // Скрываем главное меню
+            document.getElementById('mainMenu').style.display = 'none';
+            
+            // Показываем нужное подменю
+            const submenu = document.getElementById(menuId + 'Menu');
+            submenu.style.display = 'flex';
+            
+            // Анимируем появление кнопок подменю
+            const buttons = submenu.querySelectorAll('.submenu-btn');
+            buttons.forEach((button, index) => {
+                button.style.animationDelay = `${index * 0.1}s`;
+                button.classList.add('slide-up');
+            });
+        }
+        
+        // Функция для скрытия подменю
+        function hideSubmenu(menuId) {
+            const submenu = document.getElementById(menuId);
+            submenu.style.display = 'none';
+            
+            // Показываем главное меню
+            document.getElementById('mainMenu').style.display = 'flex';
+        }
+        
+        // Функция для обработки выбора опции
+        function selectOption(option) {
+            alert(`Вы выбрали: ${option}`);
+            // Здесь можно добавить логику для обработки выбора
+            // Например, переход на другую страницу или открытие нового меню
+        }
+        
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            // Анимируем появление кнопок главного меню
+            const buttons = document.querySelectorAll('.menu-btn');
+            buttons.forEach((button, index) => {
+                button.style.animationDelay = `${index * 0.3}s`;
+            });
+        };
+    </script>
+</body>
+</html>
